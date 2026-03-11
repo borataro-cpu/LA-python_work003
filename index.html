@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python勉強会まとめ：for文（繰り返し）の基本</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: #f8fafc;
+        }
+        /* コードブロックのスタイル：コピー時にインデントを維持 */
+        .code-container {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: auto;
+            white-space: pre; /* これがコピー時のインデント維持に重要 */
+        }
+        .keyword-for { color: #60a5fa; font-weight: bold; }
+        .keyword-in { color: #60a5fa; font-weight: bold; }
+        .keyword-range { color: #f59e0b; font-weight: bold; }
+        .keyword-func { color: #818cf8; }
+        .comment { color: #94a3b8; font-style: italic; }
+        .string { color: #fbbf24; }
+        
+        /* 視覚的なインデントガイド（コピーには影響しない） */
+        .indent-line {
+            display: inline-block;
+            border-left: 1px dashed #475569;
+            margin-left: 4px;
+            padding-left: 12px;
+        }
+
+        .highlight-box {
+            border-left: 4px solid #3b82f6;
+            background-color: #eff6ff;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        .joke-box {
+            border: 2px solid #e2e8f0;
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10 text-slate-800">
+
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden border border-slate-200">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-white text-center relative">
+            <h1 class="text-3xl font-bold mb-2">Python勉強会まとめ</h1>
+            <p class="text-blue-100 text-lg mb-1">条件分岐の次は、反復学習（for文）をマスターしよう（前編）</p>
+            <p class="text-blue-200 text-[10px] md:text-xs opacity-80 absolute bottom-2 right-4">
+                機械学習・深層学習のためのプログラミングチャット
+            </p>
+        </header>
+
+        <div class="p-8 space-y-10">
+            <!-- Intro Section -->
+            <section class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                <p class="text-lg leading-relaxed text-slate-700">
+                    これまでに「計算（変数）」と「判断（if文）」を学びました。<br>
+                    いよいよ今回は、AIが賢くなるための核心部分、<span class="font-bold text-blue-600">「繰り返し（学習ループ）」</span>の基礎を解説します。
+                </p>
+            </section>
+
+            <!-- 💡 Execution Tip Box -->
+            <div class="bg-yellow-50 border-2 border-yellow-200 p-4 rounded-xl flex items-center shadow-sm">
+                <div class="text-2xl mr-4 text-yellow-500">💡</div>
+                <p class="text-yellow-800 font-bold leading-relaxed">
+                    コード部分はコピーしてSpyderなどの環境で実行してください。<br>
+                    実際に動かして数字を変えて楽しんでください！
+                </p>
+            </div>
+
+            <!-- Section 1: Why Loops? -->
+            <section>
+                <h2 class="text-2xl font-bold border-b-2 border-slate-200 pb-2 mb-4 flex items-center text-slate-700">
+                    <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm font-bold shadow-sm">1</span>
+                    なぜ「繰り返し」が必要なのか？
+                </h2>
+                <div class="bg-blue-50 p-5 rounded-lg border-l-4 border-blue-400">
+                    <p class="text-slate-700 leading-relaxed">
+                        AI（パーセプトロン）の学習とは、一言で言うと<span class="font-bold">「正解するまで、少しずつ重みを書き換える作業を何度も繰り返すこと」</span>です。<br>
+                        100回、1,000回と同じ計算を人間が手で書くのは<span class="font-bold underline">困難です</span>。そこで、Pythonに「この仕事を100回やって！」と命令するのが <span class="text-blue-600 font-bold">for文（フォー文）</span> です。
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 2: for-loop basics -->
+            <section>
+                <h2 class="text-2xl font-bold border-b-2 border-slate-200 pb-2 mb-4 flex items-center text-slate-700">
+                    <span class="bg-amber-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm font-bold shadow-sm">2</span>
+                    for文の基本ルール
+                </h2>
+                <p class="mb-4 text-slate-600 text-sm italic">※以下のコードをコピーして貼り付けると、インデントも一緒にコピーされます。</p>
+                
+                <pre class="code-container"><code><span class="comment"># 5回繰り返す</span>
+<span class="keyword-for">for</span> i <span class="keyword-in">in</span> <span class="keyword-range">range</span>(5):
+    <span class="indent-line"><span class="comment"># iは0から始まるので、+1して表示します</span></span>
+    <span class="indent-line">print(<span class="string">"AIが学習中... "</span> + <span class="keyword-func">str</span>(i + 1) + <span class="string">"回目"</span>)</span>
+
+<span class="comment"># インデントを左端に戻したので、上のfor文が終わったあとに一度だけ実行されます</span>
+print(<span class="string">"学習が終わりました！"</span>)</code></pre>
+
+                <div class="highlight-box">
+                    <h3 class="font-bold text-blue-800 mb-2">ここがポイント！</h3>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li><span class="font-bold text-amber-600">range(5)</span>: 「0, 1, 2, 3, 4」という5つの数字を順番に準備します。</li>
+                        <li><span class="font-bold text-blue-600">i</span>: 今何回目かの数字が入る変数です（0から始まります）。</li>
+                        <li><span class="font-bold text-slate-800">str(i + 1)</span>: 数字を文字に変換して合体させています。</li>
+                        <li><span class="font-bold text-red-600">インデント（空白）</span>: <span class="underline">重要です！</span> 右にずれている行だけが繰り返されます。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 2.5: Advanced Range (Deep Dive) -->
+            <section>
+                <h2 class="text-2xl font-bold border-b-2 border-slate-200 pb-2 mb-4 flex items-center text-slate-700">
+                    <span class="bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm font-bold shadow-sm">2.5</span>
+                    もっと便利に！rangeを使いこなそう
+                </h2>
+                
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 mb-8">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">
+                        <span class="text-2xl mr-2">🔍</span> rangeの中身はどうなっている？
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-100">
+                            <p class="font-bold text-blue-600 mb-2">range(10) の場合</p>
+                            <p class="text-sm text-slate-600 mb-3">0から始まり、10個の数字を用意します。</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">0</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">1</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">2</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">3</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">4</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">5</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">6</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">7</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">8</span>
+                                <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded code-font">9</span>
+                                <span class="bg-red-100 text-red-500 px-2 py-1 rounded code-font line-through">10</span>
+                            </div>
+                            <p class="text-xs text-red-500 mt-3 font-bold">※ 10は「終了の合図」なので含まれません！ 0〜9までです。</p>
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                rangeは最大3つの指示を出すことができます：<br>
+                                <span class="bg-slate-200 px-1 rounded code-font font-bold">range( 開始 , 終了の合図 , STEP )</span>
+                            </p>
+                            <ul class="mt-4 space-y-2 text-sm">
+                                <li><span class="font-bold">開始:</span> どこから始めるか（省略すると0）</li>
+                                <li><span class="font-bold text-red-600">終了の合図:</span> どの手前までやるか（その数は含まない！）</li>
+                                <li><span class="font-bold text-blue-600">STEP:</span> 次の数字へいくつの「幅」で進むか（省略すると1）</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case: Start & STEP comparison -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Case 1 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-700 mb-3 flex items-center">
+                            <span class="bg-blue-100 text-blue-600 w-6 h-6 rounded flex items-center justify-center mr-2 text-xs">1</span>
+                            1からスタートして2ずつ進む
+                        </h3>
+                        <pre class="code-container text-xs mb-3"><code><span class="keyword-for">for</span> i <span class="keyword-in">in</span> <span class="keyword-range">range</span>(1, 10, 2):
+    <span class="indent-line">print(i)</span></code></pre>
+                        <p class="text-xs text-slate-500 font-bold mb-1">出力結果：</p>
+                        <div class="flex gap-2">
+                            <span class="bg-slate-100 px-2 py-1 rounded text-xs font-mono">1</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded text-xs font-mono">3</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded text-xs font-mono">5</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded text-xs font-mono">7</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded text-xs font-mono">9</span>
+                        </div>
+                        <p class="text-[10px] text-blue-600 mt-2 italic">※1から始まり「+2」ずつ増えています。10の手前（9）でストップ！</p>
+                    </div>
+
+                    <!-- Case 2 -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-700 mb-3 flex items-center">
+                            <span class="bg-blue-100 text-blue-600 w-6 h-6 rounded flex items-center justify-center mr-2 text-xs">2</span>
+                            2からスタートして2ずつ進む
+                        </h3>
+                        <pre class="code-container text-xs mb-3"><code><span class="keyword-for">for</span> i <span class="keyword-in">in</span> <span class="keyword-range">range</span>(2, 10, 2):
+    <span class="indent-line">print(i)</span></code></pre>
+                        <p class="text-xs text-slate-500 font-bold mb-1">出力結果：</p>
+                        <div class="flex gap-2">
+                            <span class="bg-slate-100 px-2 py-1 rounded text-xs font-mono">2</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded text-xs font-mono">4</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded text-xs font-mono">6</span>
+                            <span class="bg-slate-100 px-2 py-1 rounded text-xs font-mono">8</span>
+                        </div>
+                        <p class="text-[10px] text-blue-600 mt-2 italic">※偶数だけを出したい時に便利。2から始まり「+2」ずつ増えます。</p>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4">
+                    <p class="text-sm text-blue-900 leading-relaxed font-bold">
+                        STEP（ステップ）は「次に進むための歩幅」のイメージです
+                    </p>
+                    <p class="text-sm text-blue-800 mt-2 leading-relaxed">
+                        例えば <code>range(1, 10, 3)</code> なら「1」から始まり、3歩ずつ進むので <b>1, 4, 7</b> となります。次の 10 は「終了の合図」なので表示されません。<br>
+                        このように「開始位置」と「歩幅（ステップ）」を組み合わせることで、特定の数字だけを狙って取り出すことができます！
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 3: Joke Section -->
+            <section>
+                <h2 class="text-2xl font-bold border-b-2 border-slate-200 pb-2 mb-4 flex items-center text-slate-700">
+                    <span class="bg-indigo-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm font-bold shadow-sm">3</span>
+                    おまけ：プログラマーの「数え方」ジョーク
+                </h2>
+                
+                <div class="joke-box">
+                    <div class="text-slate-600 italic leading-relaxed mb-4">
+                        <p>プログラマーのパパが、幼い息子に「5まで数えてみて」と言われました。</p>
+                        <br>
+                        <p>パパ：<span class="text-slate-900 font-bold">「いいよ。0、1、2、3、4。よし、5回数えたぞ。」</span></p>
+                        <p>息子：「えっ？ 5は？ 5はどうしたの？」</p>
+                        <p>パパ：<span class="text-slate-900 font-bold">「ああ、5は『おしまい』の合図だから、数えちゃいけないんだよ。」</span></p>
+                        <br>
+                        <p class="text-red-600 font-bold">
+                            ママ：「ちょっと！ そんな教え方したら、算数のテストで0点取っちゃうでしょ！ プログラミング脳を家庭に持ち込まないで！」
+                        </p>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                        <p class="text-sm font-bold text-indigo-900 mb-1">💡 教訓</p>
+                        <p class="text-sm text-indigo-800 leading-relaxed">
+                            Pythonの <code>range(5)</code> もこれと同じです。「5回」繰り返しますが、数字は <span class="font-bold underline">0から始まって4で終わります。</span><br>
+                            指定した数字（この場合は5）は「そこまで」という境界線を表します。この「0から始まる感覚」を忘れないようにしてください！
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Message -->
+            <footer class="bg-slate-900 p-8 rounded-2xl text-center text-white">
+                <h2 class="text-xl font-bold italic text-blue-200">
+                    「これで AIの訓練プログラムの入り口に立ちました！<br class="hidden md:block">
+                    次回は、このループの中で重みを更新する実践に挑戦しましょう！」
+                </h2>
+            </footer>
+        </div>
+    </div>
+
+    <div class="text-center mt-8 text-slate-400 text-[10px] md:text-xs pb-10">
+        2026/03/11 機械学習・深層学習のためのプログラミングチャット Python勉強会
+    </div>
+
+</body>
+</html>
